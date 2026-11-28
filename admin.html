@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BiteBaazi Admin</title><style>
+body{background:#101010;color:#fff0d6;font:16px Arial;margin:0;padding:22px}h1{color:#ff7a1a}input,select{padding:11px;background:#222;color:white;border:1px solid #555;border-radius:6px;margin:5px}button{padding:10px 14px;background:#ff7a1a;border:0;border-radius:6px;font-weight:bold}article{background:#202020;border:1px solid #444;border-radius:9px;padding:14px;margin:12px 0}.muted{color:#c6bba9}</style></head><body>
+<h1>BiteBaazi — Orders dashboard</h1><p class="muted">Private owner access. Keep your admin password secret.</p>
+<div><input id="pw" type="password" placeholder="Admin password"><button onclick="load()">View orders & enquiries</button></div><p id="msg"></p><main id="items"></main>
+<script>
+async function load(){const p=document.getElementById('pw').value,m=document.getElementById('msg'),box=document.getElementById('items');m.textContent='Loading…';box.innerHTML='';
+try{const r=await fetch('/api/orders',{headers:{Authorization:'Bearer '+p}});const j=await r.json();if(!r.ok)throw new Error(j.error||'Login failed');m.textContent='';if(!j.orders.length){box.innerHTML='<p>No customer requests yet.</p>';return}
+j.orders.forEach(o=>{const a=document.createElement('article');a.innerHTML='<b>#'+o.id+' — '+esc(o.name)+'</b><p>'+esc(o.phone)+'</p><p>'+esc(o.details)+'</p><p class="muted">'+esc(o.created_at)+' · '+esc(o.status)+'</p>';box.appendChild(a)});
+}catch(e){m.textContent=e.message+' — check password and deployment settings.'}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>

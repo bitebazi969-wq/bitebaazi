@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiteBaazi | Bhookh Ka Alag Scene</title>
+<style>
+:root{--orange:#ff7a1a;--cream:#fff0d6;--black:#101010}*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--cream);font:16px/1.5 Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}a{color:var(--cream)}.logo{font-size:26px;font-weight:900;color:var(--orange);letter-spacing:-1px}.logo span{color:var(--cream)}.hero{padding:70px 6% 55px;background:radial-gradient(circle at 80% 30%,#56260d,#101010 55%)}h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:12px 0}.orange{color:var(--orange)}.tag{letter-spacing:3px;font-weight:bold}.btn{background:var(--orange);color:#111;border:0;padding:13px 20px;border-radius:8px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}.section{padding:35px 6%}.panel{background:#1b1b1b;border:1px solid #383838;border-radius:14px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.muted{color:#c6bba9}.price{color:var(--orange);font-weight:bold}input,textarea,select{width:100%;padding:12px;border-radius:7px;border:1px solid #555;background:#101010;color:white;margin:6px 0 12px}label{font-weight:bold}footer{padding:25px 6%;border-top:1px solid #333}.contact a{margin-right:14px}.notice{font-size:13px;color:#c6bba9}
+</style></head>
+<body>
+<header><div class="logo">Bite<span>Baazi</span></div><div class="tag">BHOOKH KA ALAG SCENE</div></header>
+<section class="hero"><div class="tag orange">STREET FOOD • BIG FLAVOUR</div><h1>Cravings ka<br><span class="orange">alag scene.</span></h1><p class="muted">Fresh bites, bold flavours and full-on street food vibes.</p><a class="btn" href="#order">PLACE AN ORDER</a></section>
+<section class="section"><h2>Our menu</h2><p class="muted">Menu coming soon. We're updating our food lineup.</p><div class="grid"><div class="panel"><h3>Menu launching soon</h3><p class="muted">Follow us or call to ask what's cooking today.</p></div><div class="panel"><h3>Find our cart</h3><p class="muted">Location will be announced soon.</p></div></div></section>
+<section class="section" id="order"><h2>Place an order / raise a query</h2><div class="panel"><form id="orderForm">
+<label>Your name</label><input name="name" required placeholder="Enter your name">
+<label>Mobile number</label><input name="phone" required inputmode="tel" placeholder="Your phone number">
+<label>What would you like?</label><textarea name="details" required rows="3" placeholder="Order details or your question"></textarea>
+<button class="btn">Send request</button><p id="result" class="notice"></p>
+</form></div></section>
+<section class="section contact"><h2>Contact BiteBaazi</h2><p><a href="tel:9599363922">9599363922</a><a href="tel:7042407022">7042407022</a></p></section>
+<footer class="muted">© BiteBaazi — Bhookh Ka Alag Scene</footer>
+<script>
+document.getElementById('orderForm').addEventListener('submit',async e=>{
+ e.preventDefault();const f=new FormData(e.target);const data=Object.fromEntries(f.entries());
+ const out=document.getElementById('result');out.textContent='Sending…';
+ try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not send');out.textContent='Request received! We will contact you soon.';e.target.reset();
+ }catch(err){out.textContent='Could not submit right now. Please call 9599363922 or 7042407022.';}
+});
+</script></body></html>
